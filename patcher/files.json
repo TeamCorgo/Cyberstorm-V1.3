@@ -1,6 +1,30 @@
 {
   "zipName": "{exe} + V1.3.zip",
   "files": [
-    { "src": "./files/Cyberstorm_Cover.jpg", "folder": "" }
+    { "src": "./files/community.ini", "folder": ""},
+
+    { "src": "./files/bioderms.csv", "folder": "community"},
+    { "src": "./files/chassis.csv", "folder": "community"},
+    { "src": "./files/cybrid_buildings.csv", "folder": "community"},
+    { "src": "./files/cybrid_units.csv", "folder": "community"},
+    { "src": "./files/help.csv", "folder": "community"},
+    { "src": "./files/names.csv", "folder": "community"},
+    { "src": "./files/parts.csv", "folder": "community"},
+    { "src": "./files/slots.csv", "folder": "community"},
+    { "src": "./files/weapons.csv", "folder": "community"},
+
+    { "src": "./files/originals/bioderms.csv", "folder": "community/originals"},
+    { "src": "./files/originals/chassis.csv", "folder": "community/originals"},
+    { "src": "./files/originals/cybrid_buildings.csv", "folder": "community/originals"},
+    { "src": "./files/originals/cybrid_units.csv", "folder": "community/originals"},
+    { "src": "./files/originals/manual.pdf", "folder": "community/originals"},
+    { "src": "./files/originals/parts.csv", "folder": "community/originals"},
+    { "src": "./files/originals/slots.csv", "folder": "community/originals"},
+    { "src": "./files/originals/weapons.csv", "folder": "community/originals"},
+
+    { "src": "./files/music/README.txt", "folder": "community/music"},
+
+    { "src": "./files/originals/cybrid_buildings.csv", "folder": "community/1.2"},
+    { "src": "./files/originals/cybrid_units.csv", "folder": "community/1.2"}
   ]
 }

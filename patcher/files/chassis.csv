@@ -1,0 +1,47 @@
+# Chassis (Herc slot 0). id = chassis id: 1-8 player Hercs, 9-17 Cybrids, higher = structures/special. Fields checked in Ghidra.
+# targetSize: added to the hit chance of shots at this chassis. turnCost: energy to turn one hex side. standCost / crouchCost: energy to stand up / crouch.
+# climb1..7 / descend1..7: extra move cost for going 1..7 height steps up / down (scaled by Herc mass and drive power like terrain costs).
+# mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it (99 = never).
+# damageTaken: % of hit damage the chassis takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+# sprite: the sprite type this chassis is drawn with (0-33; the game uses the chassis id). It brings that type's art, footprint (map size) and
+#   animations - e.g. 8 makes this chassis look like a Juggernaut. Saving in Help > Mods applies it at once to units on the map with the same footprint (else next battle). Muzzle points and targetSize stay
+#   with the chassis. Keep Hercs on Herc sprites (1-8): a Cybrid or structure sprite lacks Herc animations or is bigger than one hex.
+# Info only (after failsAt, never read): gameArt = the game's art for this chassis, HRC<id><state letter><facing 0-5>.ANX (missing art falls back to
+#   HRC023B0.ANX); it doesn't follow a changed sprite.
+#   gameFootprint = the game's size on the map (from its own sprite type). muzzlePoints = whether the chassis has a table of where each weapon fires from (else the sprite centre).
+# The per-slot layout (which slots exist, where hits land, armor cover, damage share, what fits) is in slots.csv.
+part,id,sprite,targetSize,turnCost,standCost,crouchCost,climb1,climb2,climb3,climb4,climb5,climb6,climb7,descend1,descend2,descend3,descend4,descend5,descend6,descend7,mass,price,repairPct,rank,damageTaken,fullAt,failsAt,gameArt,gameFootprint,muzzlePoints
+Stub,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,100,100,0,HRC000*.ANX,0,no
+Shadow,1,1,0,5,10,10,0,0,8,12,16,24,32,0,0,4,8,12,16,20,500,500,50,0,100,100,0,HRC001*.ANX,1,yes
+Remora,2,2,1,5,10,10,0,8,12,16,24,32,48,0,4,6,12,16,20,24,700,1000,50,0,90,100,0,HRC002*.ANX,1,yes
+Sensei,3,3,2,8,15,15,8,12,16,24,32,48,64,2,4,12,16,20,24,32,1500,1750,50,1,75,100,0,HRC003*.ANX,1,yes
+Ogre,4,4,3,10,20,20,12,16,24,32,48,64,80,4,8,12,20,24,32,40,4000,5000,50,1,60,100,0,HRC004*.ANX,1,yes
+Giant,5,5,4,13,23,23,12,16,24,32,48,64,80,4,8,12,20,24,32,40,6000,9000,50,1,50,100,0,HRC005*.ANX,1,yes
+Demon,6,6,6,16,28,28,12,16,24,32,48,64,80,4,8,12,20,24,32,40,12000,19000,30,3,40,100,0,HRC006*.ANX,1,yes
+Reaper,7,7,7,19,32,32,12,16,24,32,48,64,80,4,8,12,20,24,32,40,15000,33000,30,6,30,100,0,HRC007*.ANX,1,yes
+Juggernaut,8,8,10,25,40,40,12,16,24,32,48,64,80,4,8,12,20,24,32,40,20000,60000,20,9,20,100,0,HRC008*.ANX,1,yes
+Verminus,9,9,-1,0,0,0,0,0,8,12,16,24,32,0,0,4,8,12,16,20,1000,10000,100,1,1000,100,0,HRC009*.ANX,1,yes
+Specter,10,10,1,0,10,10,0,0,8,12,16,24,32,0,0,4,8,12,16,20,1000,10000,100,1,80,100,0,HRC010*.ANX,1,yes
+Parasite,11,11,0,0,10,10,0,8,12,16,24,32,48,0,4,6,12,16,20,24,1050,10000,100,1,72,100,0,HRC011*.ANX,1,yes
+Cerebrus,12,12,3,0,10,10,8,12,16,24,32,48,64,2,4,12,16,20,24,32,1950,10000,100,1,70,100,0,HRC012*.ANX,1,yes
+Arachnus,13,13,4,0,10,10,12,16,24,32,48,64,80,4,8,12,20,24,32,40,3900,10000,100,1,65,100,0,HRC013*.ANX,1,yes
+Genocite,14,14,4,0,10,10,12,16,24,32,48,64,80,4,8,12,20,24,32,40,6500,10000,100,1,55,100,0,HRC014*.ANX,1,yes
+Malignus,15,15,3,0,10,10,12,16,24,32,48,64,80,4,8,12,20,24,32,40,15600,10000,100,1,50,100,0,HRC015*.ANX,1,yes
+Hades,16,16,5,0,10,10,12,16,24,32,48,64,80,4,8,12,20,24,32,40,19500,10000,100,1,40,100,0,HRC016*.ANX,1,yes
+Nihilus,17,17,8,0,10,10,12,16,24,32,48,64,80,4,8,12,20,24,32,40,26000,10000,100,1,35,100,0,HRC017*.ANX,1,yes
+Command Node,18,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,40,50,0,HRC018*.ANX,3,no
+Research Node,19,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,50,40,0,HRC019*.ANX,2,no
+Tunnel,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,40,100,0,HRC020*.ANX,1,no
+Sensor Array,21,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,400,100,0,HRC021*.ANX,2,no
+Processing Node,22,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,40,100,0,HRC022*.ANX,2,no
+Light Turret,23,23,0,0,0,0,12,16,24,32,48,64,80,4,8,12,20,24,32,40,10000,0,0,1,40,100,0,HRC023*.ANX,1,yes
+Missile Platform,24,24,0,0,0,0,12,16,24,32,48,64,80,4,8,12,20,24,32,40,10000,0,0,1,70,100,0,HRC024*.ANX,1,yes
+Heavy Turret,25,25,0,0,0,0,12,16,24,32,48,64,80,4,8,12,20,24,32,40,10000,0,0,1,50,100,0,HRC025*.ANX,1,yes
+Colony Hub,26,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,18,100,0,HRC026*.ANX,2,no
+Mining Facility,27,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,14,100,0,HRC027*.ANX,2,no
+Research Facility,28,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,10,100,0,HRC028*.ANX,2,no
+Communications Center,29,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,8,100,0,HRC029*.ANX,2,no
+Starship Hangar,30,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,4,100,0,HRC030*.ANX,2,no
+Herc Carrier,31,31,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,7,100,0,HRC031*.ANX,3,no
+Construction Node,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,50,100,0,HRC032*.ANX,2,no
+Manufacturing Node,33,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10000,0,0,1,55,100,0,HRC033*.ANX,2,no

@@ -1,0 +1,300 @@
+# Herc parts - every item table except weapons (originals\weapons.csv) and chassis (originals\chassis.csv / originals\slots.csv). Read by OCS.dll, MOD_Parts switch: parts.csv (1) or originals\parts.csv (0).
+# kind: which table the row goes to - armor, drive, leg, reactor, battery, shield, sensor, computer, life, internal. Each kind has its own columns, listed in its own kind,part,id,... header line.
+# A part with no row keeps the game's values. part (the name) is only for people. Numbers are decimal or 0x hex; '#' lines, blank lines and kind,... header lines are skipped.
+
+# Armors (Herc slot 1). id = item id. Fields checked in Ghidra. For damage that gets past the shield, applied to the part that was hit:
+# reduceFlat .. reduceFlatBroken: flat damage taken off each hit, from the value with the hit part at full condition to the one at condition 0. Applied first.
+# reducePct .. reducePctBroken: then this % taken off, the same way. front .. frontSideB: damage % by the direction the hit comes from (front, the two sides, rear; 100 = normal).
+# material: damage % per weapon damage class, from one of 8 tables (0-7, below). mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it (99 = never).
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+# weaponFactor (info only, not read): the shared per-weapon table the shields also use; the game sets 50 (x1) for every weapon, so it has no effect.
+# Material tables - damage % by class (0 none, 1 laser, 2 missile, 3 ballistic, 4 plasma/fusion, 5 ELF/flux, 6 particle/EMP/thermal, 7 B-weapons):
+#   0 Standard/Liquid Tri      laser 100 missile 100 ballistic 100 plasma/fusion 100 ELF/flux 100 particle/EMP/thermal 100 B-weapons 100
+#   1 Trinnium/Assault         laser 125 missile 75 ballistic 75 plasma/fusion 100 ELF/flux 100 particle/EMP/thermal 100 B-weapons 100
+#   2 Didrate                  laser 75 missile 100 ballistic 100 plasma/fusion 75 ELF/flux 100 particle/EMP/thermal 100 B-weapons 100
+#   3 Tri-di/Improved Assault  laser 75 missile 100 ballistic 100 plasma/fusion 75 ELF/flux 75 particle/EMP/thermal 75 B-weapons 100
+#   4 Antiballistic Coat       laser 100 missile 40 ballistic 40 plasma/fusion 100 ELF/flux 100 particle/EMP/thermal 100 B-weapons 40
+#   5 Advanced Heat Diffusion  laser 80 missile 100 ballistic 100 plasma/fusion 25 ELF/flux 80 particle/EMP/thermal 80 B-weapons 100
+#   6 Crystalline Mesh         laser 40 missile 100 ballistic 100 plasma/fusion 100 ELF/flux 100 particle/EMP/thermal 40 B-weapons 100
+#   7 Clearplast               laser 150 missile 40 ballistic 40 plasma/fusion 40 ELF/flux 100 particle/EMP/thermal 100 B-weapons 40
+kind,part,id,material,front,frontSideA,rearSideA,rear,rearSideB,frontSideB,reducePct,reducePctBroken,reduceFlat,reduceFlatBroken,mass,price,repairPct,rank,damageTaken,fullAt,failsAt,weaponFactor
+armor,Minimal Armor,0,0,100,100,100,100,100,100,0,0,0,0,0,0,50,0,0,100,0,all 50 (x1)
+armor,Standard 5cm,1,0,100,100,100,100,100,100,6,1,0,0,100,200,10,0,0,100,0,all 50 (x1)
+armor,Standard 11cm,2,0,100,100,100,100,100,100,13,3,0,0,371,250,10,0,0,100,0,all 50 (x1)
+armor,Standard 18cm,3,0,100,100,100,100,100,100,21,4,0,0,689,300,10,1,0,100,0,all 50 (x1)
+armor,Trinnium 4cm,4,1,100,100,100,100,100,100,6,1,0,0,80,500,20,3,0,100,0,all 50 (x1)
+armor,Trinnium 10cm,5,1,100,100,100,100,100,100,13,3,0,0,337,700,20,2,0,100,0,all 50 (x1)
+armor,Trinnium 17cm,6,1,100,100,100,100,100,100,22,5,0,0,651,900,20,2,0,100,0,all 50 (x1)
+armor,Standard 22cm,7,0,100,100,100,100,100,100,26,5,0,0,1045,351,10,1,0,100,0,all 50 (x1)
+armor,Trinnium 18cm,8,1,100,100,100,100,100,100,23,6,0,0,788,1128,20,2,0,100,0,all 50 (x1)
+armor,Assault 18cm,9,1,60,80,150,150,150,80,23,6,0,0,689,1452,20,3,0,100,0,all 50 (x1)
+armor,Assault 23cm,10,1,60,80,150,150,150,80,30,8,0,0,977,1810,20,3,0,100,0,all 50 (x1)
+armor,Didrate 4.1cm,11,2,100,100,100,100,100,100,7,3,0,0,82,1573,30,5,0,100,0,all 50 (x1)
+armor,Didrate 10.5cm,12,2,100,100,100,100,100,100,15,5,1,0,354,1892,30,5,0,100,0,all 50 (x1)
+armor,Didrate 17.8cm,13,2,100,100,100,100,100,100,25,8,2,1,682,2122,30,5,0,100,0,all 50 (x1)
+armor,Didrate 22.9cm,14,2,100,100,100,100,100,100,32,11,2,1,1526,2405,30,5,0,100,0,all 50 (x1)
+armor,Trinnium 22cm,15,1,100,100,100,100,100,100,29,7,0,0,1650,4339,20,3,0,100,0,all 50 (x1)
+armor,Didrate 28cm,16,2,100,100,100,100,100,100,39,13,3,1,2100,2763,30,5,0,100,0,all 50 (x1)
+armor,Antiballistic Coat,17,4,100,100,100,100,100,100,14,5,1,0,375,3076,50,6,0,100,0,all 50 (x1)
+armor,Tri-di 8cm,18,3,100,100,100,100,100,100,12,4,2,1,210,6039,40,8,0,100,0,all 50 (x1)
+armor,Tri-di 19cm,19,3,100,100,100,100,100,100,29,10,4,1,728,13867,40,8,0,100,0,all 50 (x1)
+armor,Improved 8.6cm Assault,20,3,60,80,150,150,150,80,15,4,4,4,215,4671,40,8,0,100,0,all 50 (x1)
+armor,Tri-di 27cm,21,3,100,100,100,100,100,100,40,14,5,2,2025,17638,40,8,0,100,0,all 50 (x1)
+armor,Didrate 35cm,22,2,100,100,100,100,100,100,49,16,3,1,3150,3236,30,7,0,100,0,all 50 (x1)
+armor,Tri-di 34cm,23,3,100,100,100,100,100,100,51,17,7,2,3060,25211,40,8,0,100,0,all 50 (x1)
+armor,Advanced Heat Diffusion,24,5,100,100,100,100,100,100,15,5,2,1,375,15220,50,7,0,100,0,all 50 (x1)
+armor,Liquid Tri 7.2cm,25,0,100,100,100,100,100,100,12,6,2,1,180,16013,50,12,0,100,0,all 50 (x1)
+armor,Liquid Tri 18cm,26,0,100,100,100,100,100,100,29,15,5,3,954,19540,50,11,0,100,0,all 50 (x1)
+armor,Liquid Tri 26.6cm,27,0,100,100,100,100,100,100,43,21,8,4,1995,26037,50,11,0,100,0,all 50 (x1)
+armor,Liquid Tri 33.1cm,28,0,100,100,100,100,100,100,53,26,10,5,2979,32737,50,11,0,100,0,all 50 (x1)
+armor,Heavy Assault,29,0,60,80,150,150,150,80,48,24,9,5,2700,27891,50,12,0,100,0,all 50 (x1)
+armor,Crystalline Mesh,30,6,100,100,100,100,100,100,24,12,4,2,375,20100,50,9,0,100,0,all 50 (x1)
+armor,Clearplast,31,7,100,100,100,100,100,100,30,15,6,3,375,44160,80,12,0,100,0,all 50 (x1)
+
+# Drives (Herc slot 2). id = item id (0 = none installed). Fields checked in Ghidra.
+# power: move cost = terrain cost x (Herc mass x 100 / (pilot skill + 50)) / power - more power, cheaper moves (min 10). Scaled by the lowest of the drive's and both legs' condition.
+# mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it.
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+kind,part,id,power,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+drive,NA,0,0,0,0,0,0,100,100,0
+drive,Pre-Flexive R1,1,9000,0,100,100,0,200,100,0
+drive,Flexive R1,2,10500,0,374,50,0,200,100,0
+drive,Improved R1,3,12000,0,1533,50,8,200,100,0
+drive,Trivate R1,4,13000,0,8622,50,12,200,100,0
+drive,Pre-Flexive R2,5,9000,0,200,50,0,133,100,0
+drive,Flexive R2,6,10500,0,428,50,1,133,100,0
+drive,Improved R2,7,12000,0,2371,50,7,133,100,0
+drive,Trivate R2,8,14000,0,9399,50,12,133,100,0
+drive,Pre-Flexive R3,9,9000,0,300,50,1,83,100,0
+drive,Flexive R3,10,10500,0,892,50,1,83,100,0
+drive,Improved R3,11,12000,0,4756,50,7,83,100,0
+drive,Trivate R3,12,14000,0,18739,50,11,83,100,0
+drive,Pre-Flexive R4,13,9000,0,400,100,1,56,100,0
+drive,Flexive R4,14,10500,0,1325,50,1,56,100,0
+drive,Improved R4,15,12000,0,5872,50,6,56,100,0
+drive,Trivate R4,16,14000,0,28730,50,10,56,100,0
+drive,Pre-Flexive R5,17,9000,0,500,50,1,45,100,0
+drive,Flexive R5,18,10500,0,1600,50,1,45,100,0
+drive,Improved R5,19,12000,0,7619,50,6,45,100,0
+drive,Trivate R5,20,14000,0,31248,50,10,45,100,0
+drive,Pre-Flexive R6,21,9000,0,618,50,1,33,100,0
+drive,Flexive R6,22,10500,0,2239,50,1,33,100,0
+drive,Improved R6,23,12000,0,10999,50,6,33,100,0
+drive,Trivate R6,24,14000,0,43676,50,10,33,100,0
+
+# Legs (Herc slots 3 and 4 - both legs use this table). id = item id (0 = none installed). Fields checked in Ghidra.
+# Legs have no stats of their own: the drive runs at the lowest of its own and both legs' effectiveness, so damaged legs slow the Herc.
+# mass: added to Herc mass (per leg). price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it.
+# damageTaken: % of hit damage the leg takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+kind,part,id,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+leg,NA,0,0,0,0,0,100,100,0
+leg,Standard,1,0,50,100,0,400,100,0
+leg,Reinforced,2,17,398,90,0,265,100,0
+leg,Standard,3,0,100,100,1,222,100,0
+leg,Reinforced,4,79,710,90,1,148,100,0
+leg,Standard,5,0,150,100,1,154,100,0
+leg,Reinforced,6,90,1165,90,1,102,100,0
+leg,Standard,7,0,200,100,1,111,100,0
+leg,Reinforced,8,314,1542,90,1,74,100,0
+leg,Standard,9,0,250,100,1,83,100,0
+leg,Reinforced,10,333,3707,90,1,56,100,0
+leg,Standard,11,0,300,100,1,67,100,0
+leg,Reinforced,12,444,1790,90,1,44,100,0
+
+# Reactors (Herc slot 5). id = item id (0 = none installed). Fields checked in Ghidra.
+# energy: energy the Herc gets each turn (x the part's condition). Moving, firing and systems' power drain spend it; what's left at the end of the turn tops up the battery.
+# mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it (99 = never).
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+kind,part,id,energy,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+reactor,NA,0,0,0,0,0,0,100,100,0
+reactor,Fission 100,1,100,0,100,50,0,200,100,0
+reactor,Fission 130,2,130,0,200,50,1,133,100,0
+reactor,Fission 200,3,200,0,300,50,0,83,100,0
+reactor,Fission 300,4,300,0,400,50,0,56,100,0
+reactor,Fission 350,5,350,0,500,90,0,45,100,0
+reactor,Fission 400,6,400,0,600,90,0,33,100,0
+reactor,Ion 130,7,130,0,600,50,4,200,100,0
+reactor,Ion 196,8,196,0,900,50,4,133,100,0
+reactor,Ion 260,9,260,0,1200,50,4,83,100,0
+reactor,Ion 390,10,390,0,1500,50,4,56,100,0
+reactor,Ion 455,11,455,0,1800,50,4,45,100,0
+reactor,Ion 524,12,524,0,2100,50,4,33,100,0
+reactor,Matter Conversion 150,13,150,0,2100,50,8,200,100,0
+reactor,Matter Conversion 225,14,225,0,3000,50,8,133,100,0
+reactor,Matter Conversion 326,15,326,0,3900,50,8,83,100,0
+reactor,Matter Conversion 452,16,452,0,4800,50,8,56,100,0
+reactor,Matter Conversion 526,17,526,0,5700,50,8,45,100,0
+reactor,Matter Conversion 609,18,609,0,6600,50,8,33,100,0
+
+# Batteries (Herc slot 6). id = item id (0 = none installed). Fields checked in Ghidra.
+# capacity: most energy the battery holds (full at battle start). charge: energy added each turn on top of the reactor's unused energy (only Cybrid batteries have any). Both x the part's condition.
+# mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it (99 = never).
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+kind,part,id,capacity,charge,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+battery,No battery,0,0,0,0,0,0,0,100,100,0
+battery,Impr. Chemical Storage 120,1,120,0,50,291,90,0,400,100,0
+battery,Iridium Containment 158,2,158,0,51,634,90,4,400,100,0
+battery,Tru-power 174,3,174,0,52,1867,90,9,400,100,0
+battery,Impr. Chemical Storage 180,4,180,0,236,458,90,0,266,100,0
+battery,Iridium Containment 197,5,197,0,238,1221,90,4,266,100,0
+battery,Tru-power 215,6,215,0,240,3599,50,9,266,100,0
+battery,Impr. Chemical Storage 240,7,240,0,400,587,90,1,167,100,0
+battery,Iridium Containment 261,8,261,0,408,1841,90,4,167,100,0
+battery,Tru-power 288,9,288,0,412,5490,90,9,167,100,0
+battery,Impr. Chemical Storage 360,10,360,0,943,780,90,1,111,100,0
+battery,Iridium Containment 396,11,396,0,958,2136,90,4,111,100,0
+battery,Tru-power 435,12,435,0,973,6399,50,9,111,100,0
+battery,Impr. Chemical Storage 420,13,420,0,1000,800,90,1,91,100,0
+battery,Iridium Containment 459,14,459,0,1020,2461,75,4,91,100,0
+battery,Tru-power 471,15,471,0,1040,7201,50,9,91,100,0
+battery,Impr. Chemical Storage 480,16,480,0,1333,904,50,1,67,100,0
+battery,Iridium Containment 527,17,527,0,1359,2727,75,4,67,100,0
+battery,Tru-power 577,18,577,0,1385,8100,50,9,67,100,0
+battery,Chemical Storage 108,19,108,0,50,100,50,1,400,100,0
+battery,Chemical Storage 150,20,150,0,164,100,50,1,250,100,0
+battery,Chemical Storage 180,21,180,0,200,125,50,1,140,100,0
+battery,Chemical Storage 300,22,300,0,200,100,50,1,110,100,0
+battery,Chemical Storage 330,23,330,0,200,150,50,1,90,100,0
+battery,Chemical Storage 390,24,390,0,400,150,50,1,67,100,0
+battery,Cybrid battery,25,100,100,50,10000,100,99,100,200,0
+battery,Cybrid battery,26,150,120,230,10000,100,99,170,100,0
+battery,Cybrid battery,27,200,150,400,10000,100,99,150,100,0
+battery,Cybrid battery,28,250,175,650,10000,100,99,110,100,0
+battery,Cybrid battery,29,300,225,800,10000,100,99,90,100,0
+battery,Cybrid battery,30,350,275,950,10000,100,99,75,100,0
+battery,Cybrid battery,31,425,350,1020,10000,100,99,65,100,0
+battery,Cybrid battery,32,400,325,1300,10000,100,99,50,100,0
+
+# Shields (Herc slot 7). id = item id (0 = none installed). Fields checked in Ghidra.
+# maxShield: shield points when full (x the part's condition), spread over the 6 facings. regen: points restored per turn. powerDrain: energy per turn.
+# mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it (99 = never).
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+# weaponFactor (info only, not read): every shield points at one shared table with a factor per weapon type. A hit on a Herc is scaled to damage x factor / 50 before the shield takes its share. The game sets 50 (x1) for every weapon, so this mechanic has no effect.
+kind,part,id,maxShield,regen,powerDrain,mass,price,repairPct,rank,damageTaken,fullAt,failsAt,weaponFactor
+shield,No shield,0,0,0,0,0,0,0,0,0,100,0,all 50 (x1)
+shield,Shield 300,1,300,15,1,100,100,100,0,1000,100,0,all 50 (x1)
+shield,Shield 600,2,600,30,3,150,1080,100,0,833,100,0,all 50 (x1)
+shield,Shield 900,3,900,45,4,200,2245,50,1,769,100,0,all 50 (x1)
+shield,Shield 1200,4,1200,60,6,269,3401,50,1,667,100,0,all 50 (x1)
+shield,Shield 1500,5,1500,75,8,2700,5049,50,2,588,100,0,all 50 (x1)
+shield,Shield 1950,6,1950,95,10,4500,8102,50,1,500,100,0,all 50 (x1)
+shield,Shield 2400,7,2400,110,12,8000,12005,50,1,435,100,0,all 50 (x1)
+shield,Shield 2850,8,2850,130,14,13333,14901,50,1,370,100,0,all 50 (x1)
+shield,Shield 3300,9,3300,170,18,16000,25486,50,2,323,100,0,all 50 (x1)
+shield,Shield 3900,10,3900,200,20,17000,33034,50,3,286,100,0,all 50 (x1)
+shield,Base Shld1,11,1500,100,50,0,1000,50,99,100,100,0,all 50 (x1)
+shield,Base Shld2,12,1500,150,50,0,30000,100,99,90,100,0,all 50 (x1)
+shield,Base Shld3,13,1500,200,50,0,30000,100,99,80,100,0,all 50 (x1)
+shield,Base Shld4,14,1500,250,50,0,30000,100,99,70,100,0,all 50 (x1)
+shield,Base Shld5,15,1500,300,50,0,30000,100,99,60,100,0,all 50 (x1)
+
+# Sensors (Herc slot 8). id = item id (0 = none installed). Fields checked in Ghidra.
+# range: sight radius in hexes (scaled by the part's condition, at least 3). sightGrade: line-of-sight eye height, 0 = sees over any terrain .. 4 = lowest.
+# powerDrain: energy per turn. mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it (99 = never).
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+kind,part,id,range,sightGrade,powerDrain,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+sensor,No sensor,0,3,4,0,0,0,0,0,100,100,0
+sensor,Standard Sensor 7.22 Amplitude,1,4,4,0,50,100,100,0,1000,100,0
+sensor,Standard Sensor 12.14 Amplitude,2,5,3,2,100,500,100,0,833,100,0
+sensor,Standard Sensor 15.1 Amplitude,3,6,3,4,150,1000,50,1,714,100,0
+sensor,Crystal Matrix Sensor,4,8,3,7,250,1625,50,4,588,100,0
+sensor,Advanced Crystal Matrix Sensor,5,10,2,14,500,3050,50,7,476,100,0
+sensor,Scout Sensor 22.8 Amplitude,6,8,1,0,25,500,100,0,833,100,0
+sensor,Scout Sensor 30.6 Amplitude,7,10,1,5,50,800,50,0,714,100,0
+sensor,Scout Sensor 41.1 Amplitude,8,11,0,6,100,1375,100,1,588,100,0
+sensor,Scout Omniband Sensor,9,13,0,8,300,2080,100,5,476,100,0
+sensor,Scout Advanced Omniband Sensor,10,15,0,10,600,5073,100,8,400,100,0
+sensor,Sensor vB1,11,6,0,0,0,10000,100,99,75,100,0
+sensor,Sensor vB2,12,6,0,0,0,10000,100,99,75,100,0
+sensor,Sensor vB3,13,6,0,0,0,10000,100,99,75,100,0
+sensor,Sensor vB4,14,6,0,0,0,10000,100,99,75,100,0
+sensor,Sensor vB5,15,6,0,0,0,10000,100,99,75,100,0
+sensor,Sensor vTransport,16,7,0,0,0,0,0,99,75,100,0
+sensor,Sensor vOmniscient,17,8,0,0,0,0,0,99,1,100,0
+
+# Targeting computers (Herc slot 9). id = item id (0 = none installed). Fields checked in Ghidra; the first three scale with the part's condition.
+# hitBonus: added to hit chance. rangeBonus: % added to effective weapon range. powerDrain: energy per turn. mass: added to Herc mass.
+# price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it. damageTaken: % of hit damage the part takes.
+# fullAt: condition for 100% effectiveness (less scales down). failsAt: at or below this condition it stops working.
+kind,part,id,hitBonus,rangeBonus,powerDrain,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+computer,None,0,0,0,0,0,0,0,0,100,100,0
+computer,Lock-On 100,1,5,5,1,50,100,90,0,1000,100,0
+computer,Lock-On 205,2,9,9,2,55,250,90,1,800,100,0
+computer,Lock-On 440,3,14,14,3,60,650,90,3,750,100,0
+computer,Quickfire 11,4,18,18,4,100,1200,90,4,650,100,0
+computer,Quickfire 11A,5,23,23,8,100,1875,90,6,580,100,0
+computer,Lock-On 1000,6,27,27,10,150,2490,90,7,490,100,0
+computer,Image Enhancement,7,32,32,10,0,3105,100,9,420,100,0
+computer,True Lock,8,36,36,10,400,4230,90,10,370,100,0
+computer,Fire Control Manager,9,41,41,10,600,5175,100,11,323,100,0
+computer,Quickfire 3000,10,45,45,10,800,7275,100,12,286,100,0
+computer,Bertrand-Altase TComp,11,2,2,0,50,50,50,1,200,100,0
+
+# Life support (Herc slot 10). id = item id (0 = none installed). Fields checked in Ghidra.
+# health / stability / detox: pilot health, genetic stability and toxins removed per turn (scaled by the part's condition).
+# pilotDmgIntact / pilotDmgBroken: % of a hit's damage the pilot takes with the part at full / zero condition (linear in between).
+# powerDrain: energy per turn. mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it.
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+kind,part,id,health,stability,detox,pilotDmgIntact,pilotDmgBroken,powerDrain,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+life,None,0,0,0,0,20,80,0,0,0,0,0,100,80,0
+life,Standard Life Support,1,0,0,0,20,80,0,10,100,100,0,400,80,0
+life,Improved Support,2,1,0,1,20,80,3,20,250,50,1,323,80,0
+life,Integrated Environment,3,1,0,2,20,80,5,40,650,50,3,256,80,0
+life,Total Environment,4,2,0,2,20,80,8,60,1200,50,3,204,80,0
+life,Multishell Environ Container,5,2,0,3,20,80,10,80,1875,50,5,164,80,0
+life,Reactive Environ Maintainer,6,3,1,3,20,80,11,0,2490,50,5,132,80,0
+life,Partial Med System,7,4,1,4,20,80,13,130,3105,50,6,105,80,0
+life,Sealed Bio Environ,8,4,2,5,20,80,15,180,4230,50,6,84,80,0
+life,Self-Repair Environ,9,5,2,5,20,80,17,200,5175,50,7,67,80,0
+life,Liquid Life System,10,6,2,5,20,80,20,250,7275,50,8,54,80,0
+
+# Internal devices (Herc slots 19-22, all four use this table). id = item id (0 = empty). Fields checked in Ghidra.
+# type: 1 ore extractor, 2 nanorepair, 3 ECM, 4 self detonator, 5 anti-grav, 7 team bonus, 9 amplifier, 10 resupply drone.
+# mode: 0 one-shot (asks, then used up), 1 toggle, 2 drone, 4 always on. uses: starting counter (nanorepair repair points, drone trips; extractors fill it with ore).
+# mounts (hex bit mask): which internal slots take it - it fits where this and the chassis slot fits mask (slots.csv) share a bit.
+# activateEnergy: energy to use it. energyPerTurn: energy each turn while on. soundOn / soundOff: sound ids (0 none). stateAfterUse / startOn: 255 on, 0 off.
+# Type columns - only read on rows of that type; leave them blank on others (a blank cell anywhere keeps the game's value):
+#   ore extractor: moving onto ore costs (oreEnergyPerOre x ore + oreEnergyBase) / 100 energy and stores oreYieldPct % of the ore, up to oreCapacity.
+#   ECM: ecmHitPct = % off enemy hit chance (several stack with diminishing returns).   self detonator: blastWeapon = weapon type whose blast it sets off (B1..B5 = 70..74); blastSize = burst effect size.
+#   anti-grav: gravity - gravityCut, not below gravityMin.   team bonus: teamHitBonus = hit bonus for the whole side.
+#   amplifier: the stat of slot ampSlot (2 drive power, 7 shield regen, 8 sensor range) becomes stat x ampPct / 100 + ampAdd.
+#   resupply drone: using it costs activateEnergy + droneEnergyPerHex x hexes to the mobile base; out of range beyond droneRange. Reloads all weapons.
+#   nanorepair has no type columns (repairs spend uses, 1 per condition point).
+# mass: added to Herc mass. price: shop price. repairPct: repair cost as % of price. rank: company rank that unlocks it (99 = never).
+# damageTaken: % of hit damage the part takes. fullAt: condition for 100% effectiveness. failsAt: at or below this condition it stops working.
+kind,part,id,type,mode,uses,mounts,activateEnergy,energyPerTurn,soundOn,soundOff,stateAfterUse,startOn,oreEnergyBase,oreEnergyPerOre,oreCapacity,oreYieldPct,ecmHitPct,blastWeapon,blastSize,gravityCut,gravityMin,teamHitBonus,ampSlot,ampAdd,ampPct,droneEnergyPerHex,droneRange,mass,price,repairPct,rank,damageTaken,fullAt,failsAt
+internal,Empty,0,0,0,0,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,,,0,0,0,0,5000,100,0
+internal,Standard Ore Extraction Unit,1,1,1,0,0xffffffff,10,0,0,0,255,0,0,50,400,90,,,,,,,,,,,,200,100,10,0,40,100,0
+internal,Low-Energy Extractor,2,1,1,0,0xffffffff,5,0,0,0,255,0,0,25,400,90,,,,,,,,,,,,200,500,25,1,40,100,0
+internal,Maxim Extractor,3,1,1,0,0xffffffff,10,0,0,0,255,0,0,50,1600,90,,,,,,,,,,,,500,1000,60,1,20,100,0
+internal,Fueller Analyzer Extractor,4,1,1,0,0xffffffff,20,0,0,0,255,0,0,65,500,100,,,,,,,,,,,,300,800,30,1,40,100,0
+internal,Improved Ore Extractor,5,1,1,0,0xffffffff,5,0,0,0,255,0,0,20,1200,100,,,,,,,,,,,,400,2500,50,6,40,100,0
+internal,ProtoNanite Repair,6,2,4,150,0xffffffff,40,0,0,0,0,0,,,,,,,,,,,,,,,,100,15000,50,2,2000,100,0
+internal,Partial Nanorepair System,7,2,4,250,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,,,150,20000,50,4,1800,100,0
+internal,Enhanced Nanorepair Pod,8,2,4,350,0xffffffff,40,0,0,0,0,0,,,,,,,,,,,,,,,,200,30000,50,6,1500,100,0
+internal,True Nanorepair,9,2,4,400,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,,,200,40000,50,8,1200,100,0
+internal,Nanorepair Glands,10,2,4,450,0xffffffff,40,0,0,0,0,0,,,,,,,,,,,,,,,,400,55000,50,11,500,100,0
+internal,Self Detonator,11,4,0,0,0xff,0,0,0,0,0,0,,,,,,70,1500,,,,,,,,,10,3000,50,3,50,100,0
+internal,Self Detonator,12,4,0,0,0xff00,0,0,0,0,0,0,,,,,,71,1750,,,,,,,,,10,6000,50,3,50,100,0
+internal,Self Detonator,13,4,0,0,0xff0000,0,0,0,0,0,0,,,,,,72,2000,,,,,,,,,10,9000,50,3,50,100,0
+internal,Self Detonator,14,4,0,0,0xf000000,0,0,0,0,0,0,,,,,,73,2250,,,,,,,,,10,12000,50,3,50,100,0
+internal,Self Detonator,15,4,0,0,0xf0000000,0,0,0,0,0,0,,,,,,74,2500,,,,,,,,,10,20000,50,3,50,100,0
+internal,Bonus v1,16,7,0,10,0x0,0,0,0,0,0,255,,,,,,,,,,3,,,,,,0,3000,50,1,100,100,0
+internal,Bonus v2,17,7,0,10,0x0,0,0,0,0,0,255,,,,,,,,,,6,,,,,,0,4000,50,1,100,100,0
+internal,Bonus v3,18,7,0,10,0x0,0,0,0,0,0,255,,,,,,,,,,9,,,,,,0,6000,50,1,100,100,0
+internal,Bonus v4,19,7,0,10,0x0,0,0,0,0,0,255,,,,,,,,,,12,,,,,,0,8000,50,1,100,100,0
+internal,Bonus v5,20,7,0,10,0x0,0,0,0,0,0,255,,,,,,,,,,15,,,,,,0,10000,50,1,100,100,0
+internal,Single-Band ECM,21,3,1,0,0xffffffff,10,10,0,0,255,255,,,,,5,,,,,,,,,,,100,500,50,0,500,100,0
+internal,Zerosignal Dampener,22,3,1,0,0xffffffff,15,15,0,0,255,255,,,,,10,,,,,,,,,,,100,2500,50,3,500,100,0
+internal,Variable Pulse Ghoster,23,3,1,0,0xffffffff,25,25,0,0,255,255,,,,,15,,,,,,,,,,,150,5000,50,5,500,100,0
+internal,Elec Image Displacer,24,3,1,0,0xffffffff,35,35,0,0,255,255,,,,,20,,,,,,,,,,,200,8000,50,7,500,100,0
+internal,Active Offsource Jamming,25,3,1,0,0xffffffff,45,45,0,0,255,255,,,,,25,,,,,,,,,,,300,12000,50,9,500,100,0
+internal,AntiGravity Unit,26,5,1,0,0xffffffff,20,20,0,0,255,255,,,,,,,,125,25,,,,,,,0,7000,50,7,100,100,0
+internal,Small Resupply Drone,27,10,2,2,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,2,10,100,1000,50,0,300,100,0
+internal,Medium Resupply Drone,28,10,2,4,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,2,20,200,2000,50,0,250,100,0
+internal,Large Resupply Drone,29,10,2,6,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,2,20,300,4000,50,0,200,100,0
+internal,Very Large Resupply Drone,30,10,2,8,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,2,30,500,6000,50,1,150,100,0
+internal,Huge Resupply Drone,31,10,2,10,0xffffffff,0,0,0,0,0,0,,,,,,,,,,,,,,2,40,800,9000,50,1,100,100,0
+internal,Overdrive Node,32,9,4,1,0xffffffff,0,10,0,0,255,255,,,,,,,,,,,2,0,115,,,0,5000,100,4,100,100,0
+internal,Shield Amplification Crystal,33,9,4,1,0xffffffff,0,20,0,0,255,255,,,,,,,,,,,7,50,150,,,300,8000,100,8,200,100,0
+internal,Sensor Amplifier,34,9,4,1,0xffffffff,0,15,0,0,255,255,,,,,,,,,,,8,1,100,,,200,5000,100,10,200,100,0
