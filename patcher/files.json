@@ -1,9 +1,9 @@
 {
   "zipName": "{exe} + V1.3.zip",
   "files": [
-    { "src": "./files/community.ini", "folder": ""},
     { "src": "./files/community.dll", "folder": ""},
 
+    { "src": "./files/community.ini", "folder": "community"},    
     { "src": "./files/bioderms.csv", "folder": "community"},
     { "src": "./files/chassis.csv", "folder": "community"},
     { "src": "./files/cybrid_buildings.csv", "folder": "community"},
