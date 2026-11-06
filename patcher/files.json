@@ -18,10 +18,10 @@
     { "src": "./files/originals/chassis.csv", "folder": "community/originals"},
     { "src": "./files/originals/cybrid_buildings.csv", "folder": "community/originals"},
     { "src": "./files/originals/cybrid_units.csv", "folder": "community/originals"},
-    { "src": "./files/originals/manual.pdf", "folder": "community/originals"},
     { "src": "./files/originals/parts.csv", "folder": "community/originals"},
     { "src": "./files/originals/slots.csv", "folder": "community/originals"},
     { "src": "./files/originals/weapons.csv", "folder": "community/originals"},
+    { "src": "./files/originals/manual.pdf", "folder": "community/originals"},
 
     { "src": "./files/music/README.txt", "folder": "community/music"},
 
