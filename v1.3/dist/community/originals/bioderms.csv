@@ -1,0 +1,75 @@
+# BIODERMS - one row per bioderm type (the pilots). Edit the numbers; the Bioderm name column is only a label (it isn't read).
+# ID: the type number (0-29), don't change it. Values are checked against the game code.
+#
+# Changes here reach bioderms already in your roster, except Starting Rank, Command's starting rating and each skill's Start and Max,
+# which a bioderm gets when it is created (the BioVat's stock is re-made on every visit, so it always shows the new values).
+#
+# Lifespan: how long the bioderm lives (1-25). It dies of old age at Lifespan x 10 on its age counter.
+# Price: what the BioVat charges.
+# Base Health / Base Stability: maximum Health / Stability at rank 1; each rank adds 1 (never above 99).
+#   Base Health above 99 makes the bioderm unkillable (wounds, Stability and old age can't kill it).
+# Stability Floor: while Stability is below this, the bioderm loses Health every turn.
+# Toxin Limit: toxins above rank + Toxin Limit - 1 cost Health and Stability every turn.
+# Command: 0 = can never learn Command; otherwise VR training can raise Command up to rating 4 (it starts at Command / 10).
+# Starting Rank: the rank a new bioderm starts at. Max Rank: the highest rank that still promotes (1-25).
+# BioVat Company Rank: the company rank needed before the BioVat sells this type.
+# Sold in BioVat: 1 = the single player BioVat sells it, 0 = it doesn't. The game sells types 0-19 only; 20-29 are promotion rewards.
+#   Multiplayer and hotseat always sell all 30.
+# Promotion Reward Rank: the company rank (0-14; 0 = start of a career) whose promotion gives you this bioderm for free (single player).
+#   Leave it empty for none. Only one bioderm per rank: if two rows use the same rank, the lower row wins. Careers already past
+#   that rank don't get it.
+# Voice: the radio voice it uses (-1 and -2 are the two shared voices; other numbers are sound numbers).
+# <skill> Start / <skill> Max: a new bioderm's starting value and the cap of that skill (Energy, Missile, Cannon, Plasma, ELF,
+#   Advanced Tech, Piloting). Each rank-up adds 1 to every skill, up to the cap.
+# <skill> Growth Curve: a skill grows when the pilot fires weapons of that skill, at full speed at Start and slowing to nothing at Max.
+#   0 slows it down evenly; negative values (to -100) keep it growing faster through the middle of the range, positive values (to 100)
+#   make it slow down sooner. Piloting has none (no weapon uses Piloting).
+#   VR training uses Start and Max for its gain and price, not the curve.
+# XP for Rank 2 .. XP for Rank 26: the total experience needed to reach that rank. Experience never resets, so keep them rising.
+#   One rank per award at most. For example a pilot earns 8 for a hit, 3 for a miss or a graze
+#   and 50 for being wounded.
+#
+# Ageing and drugs (the last columns):
+# Ageing Starts (% of Lifespan) / Ageing Loss: in the last part of its life (this % of the Lifespan), the bioderm loses Ageing Loss
+#   Health and Stability each time it ages (after each mission).
+# Old Age Starts (% of Lifespan) / Old Age Loss: the same for the very end of its life (replaces the ageing loss).
+#   Game quirk: a loss of 0 sets Health and Stability to 0, so the bioderm dies early (Vryl, Tarn and Mentor); use 1 or more.
+# Health Loss per Turn (Too Many Toxins) / (Low Stability): Health lost each turn while toxins are over the limit / Stability is below
+#   the Stability Floor.
+# Stability Loss per Turn (Too Many Toxins): Stability lost each turn while toxins are over the limit.
+# Stability Loss (Graze) / (Wound): Stability lost when the pilot is grazed / wounded (halves as rank nears Max Rank; at least 1).
+# Jackup Skill Boost: skill points one Jackup dose adds; Jackup Toxins / Jackup Stability Loss: what the dose costs;
+#   Jackup Boost Fade per Turn: how fast the boost wears off.
+# Placidex Toxins / Placidex Stability Gain: what one Placidex dose costs and gives.
+#   Jackup and Placidex toxins and Jackup's Stability loss get smaller as the pilot ranks up.
+Bioderm,ID,Lifespan,Price,Base Health,Base Stability,Stability Floor,Toxin Limit,Command,Starting Rank,Max Rank,BioVat Company Rank,Sold in BioVat,Promotion Reward Rank,Voice,Energy Start,Energy Max,Energy Growth Curve,Missile Start,Missile Max,Missile Growth Curve,Cannon Start,Cannon Max,Cannon Growth Curve,Plasma Start,Plasma Max,Plasma Growth Curve,ELF Start,ELF Max,ELF Growth Curve,Advanced Tech Start,Advanced Tech Max,Advanced Tech Growth Curve,Piloting Start,Piloting Max,XP for Rank 2,XP for Rank 3,XP for Rank 4,XP for Rank 5,XP for Rank 6,XP for Rank 7,XP for Rank 8,XP for Rank 9,XP for Rank 10,XP for Rank 11,XP for Rank 12,XP for Rank 13,XP for Rank 14,XP for Rank 15,XP for Rank 16,XP for Rank 17,XP for Rank 18,XP for Rank 19,XP for Rank 20,XP for Rank 21,XP for Rank 22,XP for Rank 23,XP for Rank 24,XP for Rank 25,XP for Rank 26,Ageing Starts (% of Lifespan),Ageing Loss,Old Age Starts (% of Lifespan),Old Age Loss,Health Loss per Turn (Too Many Toxins),Health Loss per Turn (Low Stability),Stability Loss per Turn (Too Many Toxins),Stability Loss (Graze),Stability Loss (Wound),Jackup Skill Boost,Jackup Toxins,Jackup Stability Loss,Jackup Boost Fade per Turn,Placidex Toxins,Placidex Stability Gain
+Tola,0,10,50000,90,80,5,80,10,1,25,1,1,,-1,75,99,-30,75,99,-30,70,99,-30,70,99,-30,65,99,-30,75,99,-30,75,99,1,125,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Xian,1,8,6800,75,75,20,30,0,1,25,1,1,,-1,65,90,0,35,55,0,65,90,0,45,70,0,75,80,0,55,80,0,55,80,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Garan,2,8,24340,70,50,20,65,0,1,25,1,1,,-1,65,99,-10,60,90,-15,55,90,-15,50,80,-10,50,80,-5,70,99,-30,65,90,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Kyoko,3,4,2000,50,55,25,25,0,1,18,1,1,,-2,55,70,0,50,70,0,45,60,0,35,65,0,30,65,0,60,90,-15,60,90,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Nura,4,5,15980,60,70,20,70,0,1,25,1,1,,-2,65,99,-20,65,99,-20,65,99,-20,40,70,-20,40,70,-20,55,90,-20,75,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Persis,5,5,5040,55,65,25,75,0,1,22,1,1,,-2,55,80,0,35,60,0,40,65,0,30,55,0,60,85,-10,60,99,-15,70,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Imra,6,10,29620,70,80,20,70,10,1,25,1,1,,-2,45,99,0,75,99,0,50,80,0,60,99,0,55,90,0,75,99,-10,85,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Kouras,7,5,4960,60,70,45,60,0,1,20,1,1,,-1,55,70,-10,35,60,-10,40,60,-10,25,50,-10,60,80,-10,65,99,-20,70,90,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Khadisha,8,6,5340,60,65,35,50,0,1,20,1,1,,-2,55,80,0,60,80,0,65,99,0,40,75,0,50,75,0,35,60,0,70,95,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Borok,9,6,5940,70,70,20,80,0,1,21,1,1,,-1,35,60,0,60,80,0,70,99,-25,45,70,30,50,80,35,45,70,40,80,95,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,4,5,4,1,5,4,9,4,3,9,4
+Jamax,10,7,10600,65,65,25,55,0,1,20,1,1,,-1,55,85,-20,25,70,-20,35,70,-20,55,80,-20,55,80,-20,65,99,-20,65,90,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Jath,11,6,7940,65,70,25,60,10,1,25,1,1,,-1,40,85,0,45,75,0,25,50,0,65,99,0,60,80,0,70,99,-20,75,90,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Uru,12,8,23480,80,80,20,80,10,1,25,1,1,,-1,60,99,0,65,99,0,65,99,0,55,90,0,55,90,0,50,90,0,70,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Elana,13,10,38560,85,80,10,80,10,1,25,1,1,,-2,55,99,-30,55,99,-30,50,99,-30,40,90,-30,40,90,-30,55,99,-30,55,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Jarvis,14,8,12900,65,70,35,55,0,1,25,1,1,,-1,65,99,-17,60,80,-17,40,70,-17,50,80,-17,50,80,-17,40,85,-17,75,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Crow,15,7,15300,75,75,20,75,0,1,25,1,1,,-1,60,80,-15,60,85,-15,50,90,-15,60,80,-15,40,65,-15,75,99,-20,75,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Andra,16,10,35705,70,90,15,70,10,1,25,1,1,,-2,65,99,-15,40,90,-15,45,90,-15,70,99,-15,70,99,-15,55,90,-15,75,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Model 001,17,1,540,50,50,30,25,0,1,10,0,1,,-1,50,65,35,40,65,35,35,65,35,20,20,35,30,30,35,10,10,35,50,65,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Model 101,18,3,780,40,55,30,30,0,1,13,0,1,,-2,50,60,35,50,60,35,30,50,35,40,60,35,20,30,35,10,20,35,50,65,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Model 110,19,3,1400,50,55,25,35,0,1,12,0,1,,-1,40,60,20,40,60,20,60,60,25,20,40,25,30,50,25,10,40,25,50,70,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Maia,20,5,60140,30,30,20,15,0,1,25,1,0,11,-2,90,99,-40,99,99,-40,85,99,-40,90,99,-40,90,99,-40,99,99,-40,90,99,60,95,125,175,280,312,437,562,625,906,1062,1187,1437,1625,1781,1937,2375,2812,3156,3750,4125,4625,4875,5562,6250,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Kaesar,21,6,65920,99,98,5,80,20,15,25,1,0,10,-1,98,99,-30,85,99,-30,80,99,-30,80,99,-30,80,99,-30,90,99,-30,98,99,125,187,250,375,562,625,875,1125,1250,1812,2125,2375,2875,3250,3562,3875,4750,5625,6312,7500,8250,9250,9750,11125,12500,5,4,2,4,4,4,4,1,2,5,10,4,2,10,6
+Vryl,22,3,30640,70,70,20,85,10,1,23,1,0,5,287,75,99,-15,65,90,-15,70,99,-15,75,99,-15,75,99,-15,85,99,-15,95,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,0,10,0,4,5,5,1,3,6,9,4,2,10,5
+Tarn,23,6,19200,85,65,0,60,0,1,25,1,0,8,-1,70,99,-10,60,90,-10,65,90,-10,60,90,-10,75,99,-10,85,99,-10,70,99,400,800,1200,1600,2000,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000,6400,6800,7200,7600,8000,8400,8800,9200,9600,10000,2,0,1,0,0,0,1,1,2,4,8,3,2,8,5
+Mentor,24,5,20490,55,75,0,60,0,1,25,1,0,9,0,75,99,-25,55,99,-25,55,99,-25,75,99,-25,75,99,-25,75,99,-25,70,99,400,800,1200,1600,2000,2400,2800,3200,3600,4000,4400,4800,5200,5600,6000,6400,6800,7200,7600,8000,8400,8800,9200,9600,10000,2,0,1,0,0,0,0,1,1,3,8,3,3,7,5
+Ma-Yuan,25,7,18920,55,75,0,95,0,15,20,1,0,7,-2,85,99,-5,80,99,-5,55,80,-5,55,80,-5,55,80,-5,50,80,-5,65,90,187,281,375,562,843,937,1312,1687,1875,2718,3187,3562,4312,4875,5343,5812,7125,8437,9468,11250,12375,13875,14625,16687,18750,20,5,10,10,1,5,2,1,5,5,6,3,2,6,5
+Qabal,26,4,15480,45,45,20,65,0,10,20,1,0,3,-1,60,99,-15,60,99,-15,60,99,-15,60,99,-15,60,99,-15,60,99,-15,60,99,186,286,376,566,846,936,1316,1686,1876,2716,3186,3566,4316,4876,5346,5816,7126,8436,9466,11256,12376,13876,14626,16686,18756,22,5,11,10,4,6,6,1,6,7,7,4,1,7,6
+Jai,27,7,38080,70,70,20,35,40,15,25,1,0,6,-1,60,90,-5,60,90,-5,45,70,-5,50,80,-5,40,70,-5,65,90,-5,85,99,187,281,375,562,843,937,1312,1687,1875,2718,3187,3562,4312,4875,5343,5812,7125,8437,9468,11250,12375,13875,14625,16687,18750,20,5,10,10,5,5,3,1,3,5,10,4,2,10,10
+Tarsus,28,8,14380,70,80,20,75,0,2,25,1,0,2,-1,55,80,0,85,99,-5,99,99,-20,60,90,0,60,90,0,60,90,0,75,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,20,5,10,10,5,5,5,1,5,5,10,5,2,10,5
+Boto,29,2,5460,50,55,0,50,0,1,10,1,0,4,286,50,70,10,50,70,10,50,70,10,40,70,10,40,60,10,40,40,10,90,99,250,375,500,750,1125,1250,1750,2250,2500,3625,4250,4750,5750,6500,7125,7750,9500,11250,12625,15000,16500,18500,19500,22250,25000,10,2,5,5,4,5,4,1,3,6,7,2,2,10,5

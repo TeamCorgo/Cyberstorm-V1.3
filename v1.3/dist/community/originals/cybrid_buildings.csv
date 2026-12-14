@@ -1,0 +1,40 @@
+# Cybrid buildings - the base and turret configs Cybrid forces and scripted spawns are built from (g_aUnitConfigsType10to16, 32 rows). Fields checked in Ghidra.
+# Read by community.dll by the MOD_Cybrid_Buildings switch: cybrid_buildings.csv (1) or originals\cybrid_buildings.csv (0). A row with no line keeps the game's values; all values are ids/numbers.
+# row: which config (0..31). Rows cannot be added. building: for people only, never read. nameId: Tech text id of the name (1..65535).
+# kind: building kind a mission asks for (PickEnemyUnitConfig matches it). spawnUnit: Cybrid chassis (9..17) a Construction Node (chassis 32) spawns, 0 = none; other buildings ignore it.
+# spawnInterval: turns between spawns. spawnCount: units per spawn (0..20). cost: force budget cost. minLevel: lowest mission level it can appear at. tier: tech tier.
+# chassis..int4: item id in each Herc slot, 0 = empty. chassis = chassis.csv id (18..33 = buildings); it also sets the map footprint used for placement, so keep the same size.
+#   armor..life: ids as in parts.csv (by kind). w1..w8: weapons.csv ids. int1..int4: parts.csv internal ids. Out-of-range ids reject the row (logged in community.log).
+row,building,nameId,kind,spawnUnit,spawnInterval,spawnCount,cost,minLevel,tier,chassis,armor,drive,leg1,leg2,reactor,battery,shield,sensor,targeting,life,w1,w2,w3,w4,w5,w6,w7,w8,int1,int2,int3,int4
+0,Research Node,911,5,0,0,0,10,0,0,19,3,0,0,0,2,2,4,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+1,Sensor Array,912,6,0,0,0,20,0,0,21,3,0,0,0,2,2,2,17,0,2,0,0,0,0,0,0,0,0,19,0,0,0
+2,Manufacturing Node,913,7,0,0,0,10,0,0,33,14,0,0,0,2,2,2,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+3,Command Node,914,0,0,0,0,40,0,1,18,17,0,0,0,4,3,3,2,0,2,0,0,0,0,0,0,0,0,17,0,0,0
+4,Command Node,915,0,0,0,0,45,3,2,18,17,0,0,0,4,3,4,2,0,2,0,0,0,0,0,0,0,0,18,0,0,0
+5,Command Node,916,0,0,0,0,50,6,3,18,17,0,0,0,4,3,4,2,0,2,0,0,0,0,0,0,0,0,19,0,0,0
+6,Command Node,917,0,0,0,0,55,8,4,18,17,0,0,0,2,3,5,2,0,2,0,0,0,0,0,0,0,0,20,0,0,0
+7,Processing Node,918,8,0,0,0,15,0,1,22,3,0,0,0,4,2,2,3,0,2,0,0,0,0,0,0,0,0,16,0,0,0
+8,Processing Node,919,8,0,0,0,20,5,2,22,3,0,0,0,4,2,3,3,0,2,0,0,0,0,0,0,0,0,17,0,0,0
+9,Processing Node,920,8,0,0,0,25,7,3,22,3,0,0,0,4,2,4,3,0,2,0,0,0,0,0,0,0,0,18,0,0,0
+10,Processing Node,921,8,0,0,0,30,9,4,22,3,0,0,0,2,2,5,3,0,2,0,0,0,0,0,0,0,0,19,0,0,0
+11,Construction Node,922,1,9,4,1,150,0,1,32,3,0,0,0,4,2,3,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+12,Construction Node,923,1,9,2,1,300,4,2,32,3,0,0,0,4,2,4,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+13,Construction Node,924,1,9,1,1,450,7,3,32,3,0,0,0,4,2,5,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+14,Construction Node,925,1,9,1,2,600,9,4,32,3,0,0,0,4,2,5,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+15,Construction Node,926,1,9,1,3,750,12,5,32,3,0,0,0,2,2,5,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+16,Heavy Turret,927,3,0,0,0,25,0,1,25,3,0,0,0,4,2,1,2,1,2,3,3,13,13,0,0,0,0,0,0,0,0
+17,Heavy Turret,928,3,0,0,0,45,2,2,25,3,0,0,0,5,5,5,5,5,2,23,23,13,13,0,0,0,0,0,0,0,0
+18,Heavy Turret,929,3,0,0,0,55,5,3,25,3,0,0,0,7,7,7,7,7,2,44,44,36,36,0,0,0,0,0,0,0,0
+19,Heavy Turret,930,3,0,0,0,75,8,4,25,3,0,0,0,8,8,8,8,8,2,64,64,64,64,0,0,0,0,0,0,0,0
+20,Heavy Turret,931,3,0,0,0,105,11,5,25,3,0,0,0,4,6,10,2,6,2,64,64,64,64,64,64,0,0,0,0,0,0
+21,Light Turret,932,2,0,0,0,35,2,2,23,3,0,0,0,4,2,3,2,1,2,21,21,21,21,11,11,0,0,0,0,0,0
+22,Light Turret,933,2,0,0,0,45,5,3,23,3,0,0,0,4,2,4,2,1,2,42,42,42,42,34,34,0,0,0,0,0,0
+23,Light Turret,934,2,0,0,0,55,8,4,23,3,0,0,0,4,2,3,6,1,2,42,42,42,42,34,34,0,0,0,0,0,0
+24,Light Turret,935,2,0,0,0,85,11,5,23,3,0,0,0,2,2,7,2,2,2,63,63,63,63,0,0,0,0,0,0,0,0
+25,Missile Platform,936,4,0,0,0,35,0,1,24,3,0,0,0,4,2,2,2,1,2,1,1,5,5,5,5,0,0,0,0,0,0
+26,Missile Platform,937,4,0,0,0,55,3,2,24,3,0,0,0,4,2,4,2,2,2,21,21,27,27,27,27,0,0,0,0,0,0
+27,Missile Platform,938,4,0,0,0,65,6,3,24,3,0,0,0,4,2,5,2,1,2,42,42,40,40,40,40,0,0,0,0,0,0
+28,Missile Platform,939,4,0,0,0,75,9,4,24,3,0,0,0,4,2,6,2,6,2,57,57,41,41,41,41,41,41,0,0,0,0
+29,Missile Platform,940,4,0,0,0,105,12,5,24,3,0,0,0,4,2,7,2,10,2,64,64,41,41,41,41,41,41,0,0,0,0
+30,Light Turret,941,2,0,0,0,10,0,1,23,3,0,0,0,4,2,1,2,1,2,1,1,0,0,0,0,0,0,0,0,0,0
+31,Tunnel,942,9,0,0,0,20,0,0,20,3,0,0,0,4,3,2,2,0,2,0,0,0,0,0,0,0,0,17,0,0,0

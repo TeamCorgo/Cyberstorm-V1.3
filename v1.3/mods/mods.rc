@@ -1,0 +1,117 @@
+#include <windows.h>
+#include <commctrl.h>     /* TBS_* for the shield bias slider */
+#include "mods.h"
+
+/* Common Controls 6 for the dialog (activated by ShowModsDialog) */
+IDR_MODS_MANIFEST RT_MANIFEST "mods\\mods.manifest"
+
+/* Outer dialog: the tab strip (drawn by mods.c) on top, the selected page
+   over IDC_MODS_VIEW below it; under that the footer (painted grey by
+   ModsDlgProc) holds the buttons. */
+IDD_MODS DIALOGEX 0, 0, 334, 214
+STYLE DS_MODALFRAME | DS_CENTER | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "V1.3 Community Patch Mods"
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    CONTROL       "", IDC_MODS_TABS, "CommunityModsTabs", WS_TABSTOP, 0, 0, 334, 24
+    LTEXT         "", IDC_MODS_VIEW, 0, 24, 334, 160, NOT WS_VISIBLE
+    PUSHBUTTON    "Online Manual", IDC_MANUAL_ONLINE, 8, 192, 62, 15
+    PUSHBUTTON    "Offline Manual", IDC_MANUAL_OFFLINE, 74, 192, 62, 15
+    DEFPUSHBUTTON "Save", IDOK, 206, 192, 58, 15
+    PUSHBUTTON    "Cancel", IDCANCEL, 268, 192, 58, 15
+END
+
+/* Pages, one per tab, in two columns. Each group's switches get a frame
+   (drawn by mods.c from the children's positions) with its "Enable all" box
+   sitting in the top edge like a legend; the box is shrunk to its label at
+   run time. A page's height is the content height:
+   while it fits IDC_MODS_VIEW there is no scroll bar; grow it (and the view
+   or a column) together and a scroll bar appears when needed. */
+IDD_MODS_BALANCE DIALOGEX 0, 0, 334, 160
+STYLE DS_CONTROL | DS_SHELLFONT | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    CONTROL       "Enable all", IDC_BALANCE, "Button", BS_3STATE | WS_TABSTOP, 22, 6, 140, 12
+    AUTOCHECKBOX  "Parts", IDC_BALANCE_PARTS, 30, 24, 128, 12
+    AUTOCHECKBOX  "Weapons", IDC_BALANCE_WEAPONS, 30, 38, 128, 12
+    AUTOCHECKBOX  "Chassis", IDC_BALANCE_HERCCHASSIS, 30, 52, 128, 12
+    AUTOCHECKBOX  "Cybrid loadouts", IDC_BALANCE_CYBRIDS, 30, 66, 128, 12
+    AUTOCHECKBOX  "Cybrid buildings", IDC_BALANCE_CYBRIDBLDG, 30, 80, 128, 12
+    AUTOCHECKBOX  "Bioderms", IDC_BALANCE_BIODERMS, 30, 94, 128, 12
+    AUTOCHECKBOX  "Cybrids (v1.2)", IDC_BALANCE_CYBRIDV12, 184, 24, 128, 12
+END
+
+IDD_MODS_TWEAKS DIALOGEX 0, 0, 334, 160
+STYLE DS_CONTROL | DS_SHELLFONT | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    CONTROL       "Enable all", IDC_TWEAK, "Button", BS_3STATE | WS_TABSTOP, 22, 6, 140, 12
+    AUTOCHECKBOX  "Damage on Misses", IDC_TWEAK_MISSESHITWHERETHEYLAND, 30, 24, 128, 12
+    AUTOCHECKBOX  "Rotate Using Battery", IDC_TWEAK_ROTATEUSINGBATTERY, 30, 38, 128, 12
+    AUTOCHECKBOX  "Persistent Wrecks", IDC_TWEAK_PERSISTENTWRECKS, 30, 52, 128, 12
+    AUTOCHECKBOX  "No Return Fire Bait", IDC_TWEAK_NORETURNFIREBAIT, 30, 66, 128, 12
+    AUTOCHECKBOX  "Stop When Shot", IDC_TWEAK_STOPWHENSHOT, 184, 24, 128, 12
+    AUTOCHECKBOX  "Sensor Amp Always +1", IDC_TWEAK_SENSORAMPALWAYSPLUSONE, 184, 38, 128, 12
+    AUTOCHECKBOX  "Shields Forward Bias", IDC_TWEAK_SHIELDSFORWARDBIAS, 184, 52, 128, 12
+    CONTROL       "", IDC_SHIELD_BIAS, "msctls_trackbar32", TBS_HORZ | TBS_BOTH | TBS_NOTICKS | WS_TABSTOP, 188, 66, 100, 14
+    LTEXT         "75%", IDC_SHIELD_BIAS_VALUE, 292, 68, 22, 10
+    AUTOCHECKBOX  "Apply Bias on Landing", IDC_TWEAK_SHIELDSBIASONLANDING, 192, 82, 116, 12
+END
+
+IDD_MODS_QOL DIALOGEX 0, 0, 334, 160
+STYLE DS_CONTROL | DS_SHELLFONT | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    CONTROL       "Enable all", IDC_QOL, "Button", BS_3STATE | WS_TABSTOP, 22, 6, 140, 12
+    AUTOCHECKBOX  "About Box", IDC_QOL_ABOUT, 30, 24, 128, 12
+    AUTOCHECKBOX  "Minimap Movement Cost", IDC_QOL_MINIMAPMOVECOST, 30, 38, 128, 12
+    AUTOCHECKBOX  "Windows 11 File Dialog", IDC_QOL_SHELL, 30, 52, 128, 12
+    AUTOCHECKBOX  "Varied Mission Seeds", IDC_QOL_MISSIONSEED, 30, 66, 128, 12
+    AUTOCHECKBOX  "Expand OST", IDC_QOL_MUSICFOLDER, 30, 80, 128, 12
+    AUTOCHECKBOX  "Points to Next Rank", IDC_QOL_POINTSTONEXTRANK, 184, 24, 128, 12
+    AUTOCHECKBOX  "Show Partly Seen Bases", IDC_QOL_SHOWPARTLYSEENBASES, 184, 38, 128, 12
+    AUTOCHECKBOX  "Bio Room Single Press", IDC_QOL_BIOROOMSINGLEPRESS, 184, 52, 128, 12
+    AUTOCHECKBOX  "Bioderm Community Names", IDC_QOL_BIODERMCOMMUNITYNAMES, 184, 66, 128, 12
+
+    LTEXT         "Minimap Default View", IDC_MINIMAP_VIEW_LABEL, 14, 96, 140, 10
+    COMBOBOX      IDC_MINIMAP_VIEW, 14, 108, 140, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT         "Help Documents", IDC_HELP_MODE_LABEL, 184, 96, 140, 10
+    COMBOBOX      IDC_HELP_MODE, 184, 108, 140, 100, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_MODS_TIME DIALOGEX 0, 0, 334, 160
+STYLE DS_CONTROL | DS_SHELLFONT | WS_CHILD
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    CONTROL       "Enable all", IDC_TIME, "Button", BS_3STATE | WS_TABSTOP, 22, 6, 140, 12
+    AUTOCHECKBOX  "Simple HERC Bay", IDC_TIME_SIMPLEHERCBAY, 30, 24, 128, 12
+    AUTOCHECKBOX  "Skip Load Confirmation", IDC_TIME_SKIPLOADCONFIRMATION, 30, 38, 128, 12
+    AUTOCHECKBOX  "Skip Promotion Videos", IDC_TIME_SKIPPROMOTIONVIDEOS, 30, 52, 128, 12
+    AUTOCHECKBOX  "Skip HERC base animations", IDC_TIME_SKIPHERCBASEANIMATIONS, 30, 66, 128, 12
+    AUTOCHECKBOX  "Direct Exit", IDC_TIME_DIRECTEXIT, 30, 80, 128, 12
+    AUTOCHECKBOX  "HERC Bay Save Button", IDC_TIME_HERCBAYSAVEBUTTON, 30, 94, 128, 12
+    AUTOCHECKBOX  "HERC Bay Previous/Next", IDC_TIME_HERCBAYCYCLEBUTTONS, 30, 108, 128, 12
+    AUTOCHECKBOX  "Mouse Side Button Cycling", IDC_TIME_MOUSESIDEBUTTONS, 30, 122, 128, 12
+    AUTOCHECKBOX  "HERC Bay Sell Opens Next", IDC_TIME_HERCBAYSELLNEXTHERC, 30, 136, 128, 12
+    AUTOCHECKBOX  "HERC Bay Load Button", IDC_TIME_HERCBAYLOADBUTTON, 184, 24, 128, 12
+    AUTOCHECKBOX  "HERC Base Save Button", IDC_TIME_HERCBASESAVEBUTTON, 184, 38, 128, 12
+    AUTOCHECKBOX  "General Menu Load Career", IDC_TIME_TOPMENULOADCAREER, 184, 52, 128, 12
+    AUTOCHECKBOX  "HERC Save Default Name", IDC_TIME_HERCSAVEDEFAULTNAME, 184, 66, 128, 12
+    AUTOCHECKBOX  "Career Save Default Name", IDC_TIME_CAREERSAVEDEFAULTNAME, 184, 80, 128, 12
+    AUTOCHECKBOX  "Battle Save Default Name", IDC_TIME_BATTLESAVEDEFAULTNAME, 184, 94, 128, 12
+    AUTOCHECKBOX  "HERC Save Adds to Buy List", IDC_TIME_HERCSAVEADDSTOBUYLIST, 184, 108, 128, 12
+    AUTOCHECKBOX  "HERC Base Quick Repair", IDC_TIME_HERCBASEREPAIRBUTTON, 184, 122, 128, 12
+    AUTOCHECKBOX  "HERC Base Auto Link", IDC_TIME_HERCBASELINKBUTTON, 184, 136, 128, 12
+END
+
+IDD_CREDITS DIALOGEX 0, 0, 200, 96
+STYLE DS_MODALFRAME | DS_CENTER | DS_SHELLFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "V1.3 Community Patch Credits"
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    LTEXT         "V1.3 Community Patch", IDC_CREDITS_TITLE, 16, 12, 168, 14
+    CONTROL       "Adam Wykes (<a href=""https://adamwykes.carrd.co"">adamwykes.carrd.co</a>)", IDC_CREDITS_LINK1, "SysLink", WS_TABSTOP, 16, 40, 168, 10
+    CONTROL       "LordCorgo (<a href=""https://corgo.org/"">corgo.org</a>)", IDC_CREDITS_LINK2, "SysLink", WS_TABSTOP, 16, 56, 168, 10
+    DEFPUSHBUTTON "OK", IDOK, 142, 76, 50, 14
+END
